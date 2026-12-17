@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "animate-onboarding": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "c72448fd3cf3908feb8f759571bce90c5253231443aad6f07b6fd60263fd2dee",
+      "skillPath": "skills/animate-onboarding/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "705863f6413361a8a33488af9761ebf9410e40a9e4bde9e9e5b24031a9078e8a",
+      "skillPath": "skills/design-system/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "mobile-design": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "015ba6f7eafeb05e09520c56217f73dff4f6393e3371d7b1894558b4a959be9f",
+      "skillPath": "skills/mobile-design/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "onboarding-questions": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "542355943e46b6772b4465a81f4a9f17b855180c0d6ee2f83f4e5136d1aab496",
+      "skillPath": "skills/onboarding-questions/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "superwall": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "4a0ab1025ed00ca7bdfc4ef4f316f386bdb2b612af30cdfb4ee4779b2385f60c",
+      "skillPath": "skills/superwall/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "superwall-editor": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "95d75e16418ac610e2e9654f51c4bace9ce4435102c99a8a042084b10a690423",
+      "skillPath": "skills/superwall-editor/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "superwall-framework": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "7375b16266b51d9e8e5cf62ff0ee792965867833199896af97fd5fbebe094cf1",
+      "skillPath": "skills/superwall-framework/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "teleport": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "4fc7aad11c98faa000a4a1868c6cf33101607e9defbe84bd08bd2f4b391a2f25",
+      "skillPath": "skills/teleport/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    },
+    "wwdc": {
+      "commit": "dc3930c3a64c9173c142a99e1bdbd901c7285712",
+      "computedHash": "618fcd306492fecebec408511a3fbb40f0b72f4e903a642fec9ee84e98b7fe60",
+      "skillPath": "skills/wwdc/SKILL.md",
+      "source": "superwall/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

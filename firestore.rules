@@ -1,0 +1,181 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+    function isPhoneAuth() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider == 'phone';
+    }
+    function verifiedPhone() {
+      return request.auth.token.phone_number;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // ---------- Users ----------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && isPhoneAuth()
+        && request.resource.data.uid == uid
+        && request.resource.data.phoneNumber == verifiedPhone()
+        && request.resource.data.phoneVerified == true
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'phoneNumber', 'phoneVerified', 'profileImage', 'createdAt', 'updatedAt', 'lastLoginAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.profileImage is string && request.resource.data.profileImage.size() <= 600;
+      allow update: if isOwner(uid) && isPhoneAuth()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phoneNumber', 'phoneVerified', 'profileImage', 'updatedAt', 'lastLoginAt'])
+        && request.resource.data.phoneNumber == verifiedPhone()
+        && request.resource.data.phoneVerified == true
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.profileImage is string && request.resource.data.profileImage.size() <= 600;
+      allow delete: if isAdmin();
+
+      // Cloud-synced favourites for the signed-in customer.
+      match /favorites/{propertyId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.propertyId == propertyId
+          && request.resource.data.keys().hasOnly(['propertyId', 'title', 'price', 'location', 'image', 'transactionType', 'addedAt'])
+          && request.resource.data.title is string && request.resource.data.title.size() <= 150
+          && request.resource.data.location is string && request.resource.data.location.size() <= 150
+          && request.resource.data.image is string && request.resource.data.image.size() <= 600
+          && request.resource.data.price is number && request.resource.data.price >= 0
+          && request.resource.data.transactionType in ['buy', 'rent'];
+      }
+    }
+
+    // ---------- Public properties ----------
+    match /properties/{propertyId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.propertyId == propertyId
+        && request.resource.data.title is string && request.resource.data.title.size() >= 5 && request.resource.data.title.size() <= 100
+        && request.resource.data.description is string && request.resource.data.description.size() <= 1500
+        && request.resource.data.propertyType in ['flat', 'bungalow', 'shop', 'office', 'warehouse', 'plot']
+        && request.resource.data.category in ['residential', 'commercial', 'plot']
+        && request.resource.data.transactionType in ['buy', 'rent']
+        && request.resource.data.price is number && request.resource.data.price >= 1000 && request.resource.data.price <= 5000000000
+        && request.resource.data.carpetArea is number && request.resource.data.carpetArea > 0
+        && request.resource.data.location is string && request.resource.data.location.size() > 0 && request.resource.data.location.size() <= 80
+        && request.resource.data.region in ['PCMC', 'PMC']
+        && request.resource.data.address is string && request.resource.data.address.size() <= 250
+        && request.resource.data.verificationStatus in ['owner_submitted', 'agent_verified', 'documents_reviewed', 'rera_registered']
+        && request.resource.data.availabilityStatus in ['available', 'under_offer', 'sold', 'rented', 'inactive']
+        && request.resource.data.isFeatured is bool
+        && request.resource.data.images is list && request.resource.data.images.size() <= 10;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Home banners ----------
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 60
+        && request.resource.data.actionType in ['none', 'search', 'redevelopment', 'joint_venture', 'url']
+        && request.resource.data.isActive is bool;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Public app configuration (no contact numbers stored here) ----------
+    match /app_settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin() && docId == 'app_config';
+    }
+
+    // ---------- Leads (enquiries) ----------
+    match /leads/{leadId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && isPhoneAuth()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.verifiedMobileNumber == verifiedPhone()
+        && request.resource.data.leadId == leadId
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.leadType in ['buy_property', 'rent_property', 'redevelopment', 'joint_venture', 'list_property', 'general']
+        && request.resource.data.status == 'new'
+        && request.resource.data.adminNotes == ''
+        && request.resource.data.whatsappHandoffInitiated == false
+        && request.resource.data.message is string && request.resource.data.message.size() <= 3500
+        && request.resource.data.propertyTitle is string && request.resource.data.propertyTitle.size() <= 150
+        && request.resource.data.location is string && request.resource.data.location.size() <= 250;
+      // Customer may only mark the WhatsApp hand-off flag; admin manages status and notes.
+      allow update: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['whatsappHandoffInitiated', 'updatedAt'])
+        && request.resource.data.whatsappHandoffInitiated == true);
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Redevelopment lead details ----------
+    match /redevelopment_leads/{leadId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && isPhoneAuth()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.leadId == leadId
+        && request.resource.data.verifiedMobileNumber == verifiedPhone()
+        && request.resource.data.contactName is string && request.resource.data.contactName.size() <= 60
+        && request.resource.data.status == 'new';
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- Joint venture lead details ----------
+    match /joint_venture_leads/{leadId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && isPhoneAuth()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.leadId == leadId
+        && request.resource.data.verifiedMobileNumber == verifiedPhone()
+        && request.resource.data.contactName is string && request.resource.data.contactName.size() <= 60
+        && request.resource.data.status == 'new';
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- Customer submitted listings ----------
+    match /user_listings/{listingId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && isPhoneAuth()
+        && request.resource.data.listingId == listingId
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.verifiedMobileNumber == verifiedPhone()
+        && request.resource.data.ownerName is string && request.resource.data.ownerName.size() >= 2 && request.resource.data.ownerName.size() <= 60
+        && request.resource.data.additionalContact is string && request.resource.data.additionalContact.size() <= 20
+        && request.resource.data.status == 'pending'
+        && request.resource.data.rejectionReason == ''
+        && request.resource.data.adminNotes == ''
+        && !request.resource.data.keys().hasAny(['approvedPropertyId', 'reviewedAt', 'reviewedBy'])
+        && request.resource.data.images is list && request.resource.data.images.size() >= 1 && request.resource.data.images.size() <= 5
+        && request.resource.data.propertyDetails is map
+        && request.resource.data.propertyDetails.title is string && request.resource.data.propertyDetails.title.size() >= 5 && request.resource.data.propertyDetails.title.size() <= 100
+        && request.resource.data.propertyDetails.price is number && request.resource.data.propertyDetails.price >= 1000
+        && request.resource.data.propertyDetails.carpetArea is number && request.resource.data.propertyDetails.carpetArea > 0;
+      // Only Cloud Functions (Admin SDK) can review a listing.
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- FCM installation registrations ----------
+    match /fcm_registrations/{fid} {
+      allow create, update: if signedIn()
+        && request.resource.data.installationId == fid
+        && (request.resource.data.userId == '' || request.resource.data.userId == request.auth.uid);
+      allow read, delete: if isAdmin();
+    }
+
+    // ---------- Account deletion requests (written by Cloud Function only) ----------
+    match /deletion_requests/{uid} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ---------- Admin audit log (server only) ----------
+    match /admin_audit/{entryId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+  }
+}

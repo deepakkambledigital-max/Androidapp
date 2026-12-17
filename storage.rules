@@ -1,0 +1,55 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function isValidImage() {
+      return request.resource != null
+        && request.resource.contentType.matches('image/.*')
+        && request.resource.size > 0
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Public property photos. Only admins upload or delete.
+    match /properties/{propertyId}/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+
+    // Customer listing photos: uploaded by the owner before review, readable by
+    // the owner and admins. When a listing is approved the Cloud Function copies
+    // the download URLs into the public property document.
+    match /user_listings/{uid}/{listingId}/{fileName} {
+      allow read: if isAdmin() || isOwner(uid);
+      allow write: if isOwner(uid) && isValidImage();
+      allow delete: if isAdmin() || isOwner(uid);
+    }
+
+    // Profile photos: visible only to the owner and admins.
+    match /profile_images/{uid}/{fileName} {
+      allow read: if isAdmin() || isOwner(uid);
+      allow write: if isOwner(uid) && isValidImage();
+      allow delete: if isAdmin() || isOwner(uid);
+    }
+
+    // Home banner images. Public read, admin write.
+    match /banners/{bannerId}/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+
+    // Default deny for every other path.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

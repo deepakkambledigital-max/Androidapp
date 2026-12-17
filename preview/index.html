@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Properties — UI Preview</title>
+<style>
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Regular.ttf');font-weight:400}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Medium.ttf');font-weight:500}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Bold.ttf');font-weight:700}
+@font-face{font-family:'Inter';src:url('fonts/Inter-Regular.ttf');font-weight:400}
+@font-face{font-family:'Inter';src:url('fonts/Inter-Medium.ttf');font-weight:500}
+@font-face{font-family:'Inter';src:url('fonts/Inter-SemiBold.ttf');font-weight:600}
+:root{
+  --navy:#0A1931;--royal:#153E75;--gold:#D4AF37;--gold-b:#FFD700;--gold-d:#A67C00;
+  --bg:#F6F7FA;--card:#fff;--ink:#172033;--muted:#6B7280;--wa:#25D366;--line:#E6EAF1;
+  --shadow:0 18px 50px rgba(2,10,25,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:
+  radial-gradient(900px 520px at 12% -8%,rgba(21,62,117,.55),transparent 62%),
+  radial-gradient(760px 520px at 96% 6%,rgba(212,175,55,.16),transparent 60%),
+  linear-gradient(145deg,#06101f 0%,#0A1931 48%,#0d2346 100%);
+  min-height:100vh;overflow-x:hidden}
+.ambient{position:fixed;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(18px,4vw,52px);color:#fff}
+.topbar .brand{display:flex;align-items:center;gap:12px}
+.topbar .brand img{width:44px;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.topbar .brand strong{font-family:'Poppins';font-weight:700;font-size:16px;letter-spacing:.4px;display:block}
+.topbar .brand small{display:block;color:#E7C766;font-family:'Poppins';font-weight:600;font-size:8.5px;letter-spacing:2.4px;margin-top:1px}
+.preview-pill{font-family:'Poppins';font-weight:600;font-size:11px;letter-spacing:.4px;color:#ffe9a3;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.1);padding:8px 13px;border-radius:999px;white-space:nowrap}
+.stage{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:10px clamp(16px,4vw,48px) 54px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100vh - 96px)}
+.intro{color:#fff;max-width:500px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:600;font-size:11px;letter-spacing:2px;color:#E7C766;text-transform:uppercase;margin-bottom:16px}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.intro h1{font-family:'Poppins';font-weight:700;font-size:clamp(30px,4vw,50px);line-height:1.12;letter-spacing:-.6px;margin:0 0 18px}
+.intro h1 em{font-style:normal;background:linear-gradient(120deg,#FFE27A,#FFD700 45%,#D4AF37);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{font-size:15px;line-height:1.7;color:rgba(255,255,255,.72);margin:0 0 24px;max-width:440px}
+.feature-list{display:grid;gap:11px;margin:0 0 28px;padding:0;list-style:none}
+.feature-list li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,.86);line-height:1.45}
+.feature-list .tick{flex:0 0 20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,55,.16);color:#FFD700;font-size:11px;margin-top:1px}
+.note{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);backdrop-filter:blur(12px);border-radius:18px;padding:15px 17px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.7)}
+.note strong{color:#FFE27A;font-weight:600}
+.phone-side{display:flex;flex-direction:column;align-items:center;gap:16px}
+.screen-tabs{display:flex;gap:6px;padding:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;backdrop-filter:blur(14px);max-width:100%;overflow:auto;scrollbar-width:none}
+.screen-tabs::-webkit-scrollbar{display:none}
+.screen-tabs button{border:0;cursor:pointer;background:transparent;color:rgba(255,255,255,.72);font-family:'Poppins';font-weight:600;font-size:12px;padding:9px 15px;border-radius:999px;transition:.22s;white-space:nowrap}
+.screen-tabs button.active{background:linear-gradient(135deg,#FFE27A,#FFD700 45%,#D4AF37);color:var(--navy);box-shadow:0 6px 18px rgba(212,175,55,.28)}
+.phone-shell{position:relative;padding:11px;border-radius:54px;background:linear-gradient(145deg,#3a4354,#0a0f18 30%,#252d3c 60%,#070b12);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.6)}
+.phone-shell::before{content:"";position:absolute;left:-3px;top:118px;width:3px;height:34px;border-radius:3px 0 0 3px;background:#1b2331}
+.phone-shell::after{content:"";position:absolute;left:-3px;top:168px;width:3px;height:58px;border-radius:3px 0 0 3px;background:#1b2331}
+.phone{position:relative;width:390px;height:812px;border-radius:44px;overflow:hidden;background:var(--bg);isolation:isolate}
+.notch{position:absolute;z-index:30;top:11px;left:50%;transform:translateX(-50%);width:112px;height:29px;border-radius:20px;background:#05080e;display:flex;align-items:center;justify-content:flex-end;padding-right:11px}
+.notch i{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a3a59,#080c14 70%);box-shadow:0 0 0 1.5px #121a28}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);display:none;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.statusbar{height:46px;padding:15px 24px 0;display:flex;justify-content:space-between;align-items:center;font-family:'Poppins';font-weight:600;font-size:12.5px;position:relative;z-index:5}
+.statusbar .sig{display:flex;gap:5px;align-items:center}
+.statusbar .bars{display:flex;align-items:flex-end;gap:2px;height:11px}
+.statusbar .bars i{width:2.5px;background:currentColor;border-radius:1px}
+.statusbar .bars i:nth-child(1){height:4px}.statusbar .bars i:nth-child(2){height:6px}.statusbar .bars i:nth-child(3){height:8px}.statusbar .bars i:nth-child(4){height:11px}
+.batt{width:21px;height:11px;border:1.4px solid currentColor;border-radius:3.5px;position:relative;opacity:.95}
+.batt::before{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
+.batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;background:currentColor;border-radius:0 2px 2px 0}
+/* HOME */
+.home-hero{background:linear-gradient(155deg,#0A1931 0%,#102B55 55%,#153E75 100%);padding:0 0 26px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.home-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.2),transparent 66%);pointer-events:none}
+.home-hero .statusbar{color:#fff}
+.hero-top{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 0 20px;position:relative;z-index:2}
+.brand-mini{display:flex;align-items:center;gap:9px}
+.brand-mini img{width:38px;height:auto}
+.brand-mini strong{display:block;font-family:'Poppins';font-weight:700;font-size:14.5px;color:#fff;letter-spacing:.2px;line-height:1.15}
+.brand-mini strong span{color:var(--gold)}
+.brand-mini small{display:block;font-family:'Poppins';font-weight:600;font-size:7.5px;letter-spacing:2px;color:#E7C766;margin-top:2px}
+.hero-actions{display:flex;align-items:center;gap:8px}
+.loc-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#fff;font-family:'Poppins';font-weight:500;font-size:11px;padding:7px 9px 7px 10px;border-radius:999px;cursor:pointer}
+.loc-chip svg{width:13px;height:13px;color:#FFD700}
+.bell{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#fff;position:relative;cursor:pointer}
+.bell svg{width:17px;height:17px}
+.bell i{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#FFD700;border:1.5px solid #102B55}
+.greet{padding:20px 20px 0;position:relative;z-index:2}
+.greet small{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#E7C766;font-family:'Poppins';font-weight:600}
+.greet h2{font-family:'Poppins';font-weight:600;font-size:22px;line-height:1.28;color:#fff;margin:7px 0 0;max-width:290px;letter-spacing:-.2px}
+.greet h2 em{font-style:normal;color:#FFD700}
+.searchbar{margin:17px 18px 0;background:#fff;border-radius:15px;height:50px;display:flex;align-items:center;gap:9px;padding:0 8px 0 14px;box-shadow:0 10px 24px rgba(2,8,22,.24);position:relative;z-index:2}
+.searchbar svg{width:18px;height:18px;color:var(--navy);flex:0 0 auto}
+.searchbar span{flex:1;font-size:12.5px;color:#98a1b1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchbar .go{width:36px;height:36px;border-radius:11px;background:var(--navy);display:grid;place-items:center;color:#FFD700;flex:0 0 auto}
+.searchbar .go svg{width:15px;height:15px;color:#FFD700}
+.home-body{padding:18px 0 100px}
+.banner{margin:0 18px;height:158px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0A1931 0%,#153E75 62%,#1d4f91 100%);color:#fff;padding:22px 20px;box-shadow:0 18px 34px rgba(10,25,49,.22)}
+.banner::before{content:"";position:absolute;right:-24px;bottom:-44px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(212,175,55,.35);box-shadow:0 0 0 24px rgba(212,175,55,.07),0 0 0 52px rgba(212,175,55,.045)}
+.banner::after{content:"";position:absolute;right:24px;bottom:-6px;width:100px;height:150px;background:repeating-linear-gradient(90deg,rgba(255,215,0,.22) 0 12px,transparent 12px 22px),repeating-linear-gradient(0deg,rgba(255,215,0,.22) 0 12px,transparent 12px 26px);clip-path:polygon(15% 22%,50% 0,100% 20%,100% 100%,0 100%,0 22%);opacity:.8}
+.banner .tag{display:inline-flex;align-items:center;gap:6px;font-family:'Poppins';font-weight:600;font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:#FFE27A;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.32);padding:5px 9px;border-radius:999px}
+.banner h3{font-family:'Poppins';font-weight:600;font-size:21px;line-height:1.22;margin:11px 0 6px;max-width:215px;letter-spacing:-.2px}
+.banner p{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.7);margin:0 0 12px;max-width:210px;position:relative;z-index:1}
+.banner .cta{display:inline-flex;align-items:center;gap:6px;font-family:'Poppins';font-weight:600;font-size:11px;color:var(--navy);background:linear-gradient(135deg,#FFE27A,#FFD700 45%,#D4AF37);padding:8px 12px;border-radius:999px;position:relative;z-index:2}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:11px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#cfd6e2}
+.dots i.on{width:17px;border-radius:4px;background:var(--gold)}
+.cat-row{display:flex;gap:10px;overflow-x:auto;padding:20px 18px 4px;scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.cat{flex:0 0 80px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px 6px 10px;text-align:center;box-shadow:0 8px 20px rgba(10,25,49,.045);cursor:pointer;transition:.2s}
+.cat:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(10,25,49,.09)}
+.cat .ic{width:38px;height:38px;margin:0 auto 7px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#FFF6DC,#FFEDB5);color:#8a6600}
+.cat .ic svg{width:19px;height:19px}
+.cat b{display:block;font-family:'Poppins';font-weight:600;font-size:10px;line-height:1.25;color:var(--navy);letter-spacing:-.05px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 20px 11px}
+.sec-head h4{font-family:'Poppins';font-weight:600;font-size:16.5px;margin:0;color:var(--navy);letter-spacing:-.1px}
+.sec-head span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.sec-head a{font-family:'Poppins';font-weight:600;font-size:11px;color:var(--royal);text-decoration:none;display:flex;align-items:center;gap:3px;cursor:pointer}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 18px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.mini-card{flex:0 0 224px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(10,25,49,.06)}
+.mini-card .ph{height:120px;position:relative;background:linear-gradient(135deg,#153E75,#0A1931)}
+.mini-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-card .fav{position:absolute;top:9px;right:9px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#8a93a3;cursor:pointer;border:0}
+.mini-card .fav.liked{color:#e0475c}
+.mini-card .meta{padding:11px 12px 13px}
+.mini-card .meta b{display:block;font-family:'Poppins';font-weight:600;font-size:12.5px;line-height:1.32;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-card .loc{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);margin-top:4px}
+.mini-card .loc svg{width:11px;height:11px}
+.mini-card .price{font-family:'Poppins';font-weight:700;font-size:14.5px;color:var(--gold-d);margin-top:7px}
+.pcard{margin:0 18px 15px;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(10,25,49,.07)}
+.pcard .photo{height:168px;position:relative;background:linear-gradient(135deg,#153E75,#0A1931)}
+.pcard .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,15,31,.5),transparent 45%)}
+.photo .top{position:absolute;top:11px;left:11px;right:11px;display:flex;justify-content:space-between;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;gap:4px;font-family:'Poppins';font-weight:600;font-size:9.5px;letter-spacing:.3px;padding:5px 9px;border-radius:999px;background:rgba(10,25,49,.7);color:#fff;backdrop-filter:blur(8px)}
+.badge.gold{background:linear-gradient(135deg,#FFE27A,#FFD700 45%,#D4AF37);color:var(--navy)}
+.badge.verified{background:rgba(255,255,255,.94);color:#7a5b00}
+.badge svg{width:11px;height:11px}
+.heart{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.93);display:grid;place-items:center;color:#7b8493;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:.2s}
+.heart svg{width:16px;height:16px}
+.heart.liked{color:#e0475c}.heart.liked svg{fill:#e0475c}
+.photo .count{position:absolute;right:11px;bottom:10px;font-size:9.5px;color:#fff;background:rgba(6,15,31,.55);padding:4px 7px;border-radius:7px;backdrop-filter:blur(6px)}
+.pcard .body{padding:14px 15px 15px}
+.pcard .row1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pcard h5{font-family:'Poppins';font-weight:600;font-size:14.5px;line-height:1.32;margin:0;color:var(--ink);letter-spacing:-.1px}
+.pcard .price{font-family:'Poppins';font-weight:700;font-size:17px;color:var(--gold-d);white-space:nowrap;margin-top:1px}
+.pcard .price small{font-family:'Inter';font-weight:500;font-size:9.5px;color:var(--muted);display:block;text-align:right;margin-top:-1px}
+.pcard .loc{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.pcard .loc svg{width:13px;height:13px;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:500;color:#3d4a60;background:#F3F5F9;border:1px solid #EAEEF4;padding:5px 8px;border-radius:8px}
+.chip svg{width:11px;height:11px;color:#758195}
+.chip.v{color:#7a5b00;background:#FFF6D9;border-color:#F6E4A4;font-weight:600}
+.pcard .actions{display:flex;gap:9px;margin-top:13px}
+.btn{flex:1;height:42px;border-radius:13px;border:0;font-family:'Poppins';font-weight:600;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn svg{width:15px;height:15px}
+.btn.navy{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(10,25,49,.2)}
+.btn.wa{background:#E9F9EF;color:#128C4A;border:1px solid #C9EFD8}
+.btn.gold{background:linear-gradient(135deg,#FFE27A,#FFD700 45%,#D4AF37);color:var(--navy);box-shadow:0 8px 18px rgba(212,175,55,.28)}
+.btn.wa-solid{background:var(--wa);color:#fff}
+.btn:active{transform:scale(.98)}
+.bottom-nav{position:absolute;z-index:20;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 10px 19px;display:flex;justify-content:space-around;align-items:flex-end}
+.nav-item{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8b94a5;font-family:'Poppins';font-weight:500;font-size:9px;cursor:pointer;padding:0}
+.nav-item svg{width:21px;height:21px}
+.nav-item.on{color:var(--navy);font-weight:600}
+.nav-item.on .nav-ic{background:#FFF4D1}
+.nav-ic{width:42px;height:29px;border-radius:12px;display:grid;place-items:center;transition:.2s}
+.nav-item.mid .nav-ic{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#FFE27A,#FFD700 45%,#D4AF37);color:var(--navy);margin-top:-20px;border:3px solid #fff;box-shadow:0 8px 18px rgba(212,175,55,.35)}
+.nav-item.mid{color:var(--navy);font-weight:600}
+.nav-item.mid svg{width:22px;height:22px}
+/* DETAIL */
+.detail-hero{height:290px;position:relative;background:linear-gradient(135deg,#153E75,#0A1931)}
+.detail-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-hero .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,15,31,.52) 0%,transparent 32%,transparent 62%,rgba(6,15,31,.38))}
+.detail-hero .statusbar{position:absolute;top:0;left:0;right:0;color:#fff}
+.detail-hero .nav-row{position:absolute;top:52px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:3}
+.glass{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,25,49,.45);backdrop-filter:blur(12px);display:grid;place-items:center;color:#fff;cursor:pointer}
+.glass svg{width:18px;height:18px}
+.detail-hero .bottom-chips{position:absolute;left:16px;bottom:30px;display:flex;gap:7px;z-index:3}
+.detail-sheet{position:relative;margin-top:-18px;background:var(--bg);border-radius:24px 24px 0 0;padding:19px 18px 116px}
+.d-title-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.d-title-row h2{font-family:'Poppins';font-weight:600;font-size:19px;line-height:1.3;margin:0;letter-spacing:-.2px;color:var(--ink)}
+.d-price{font-family:'Poppins';font-weight:700;font-size:20px;color:var(--gold-d);white-space:nowrap}
+.d-price small{display:block;font-family:'Inter';font-weight:500;font-size:9.5px;color:var(--muted);text-align:right}
+.d-loc{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-top:8px}
+.d-loc svg{width:13px;height:13px}
+.d-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 10px 26px rgba(10,25,49,.055);margin-top:13px}
+.card h6{font-family:'Poppins';font-weight:600;font-size:13.5px;margin:0 0 11px;color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.fact{background:#F7F8FB;border:1px solid #EDF0F5;border-radius:14px;padding:10px 9px}
+.fact small{display:block;font-size:9.5px;color:var(--muted);margin-bottom:3px}
+.fact b{display:block;font-family:'Poppins';font-weight:600;font-size:11.5px;color:var(--ink);line-height:1.25}
+.about{font-size:12px;line-height:1.65;color:#4b5565;margin:0}
+.about.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.link{font-family:'Poppins';font-weight:600;font-size:11px;color:var(--royal);cursor:pointer}
+.breakup{display:grid;gap:9px}
+.brow{display:flex;justify-content:space-between;font-size:11.5px;color:#4b5565}
+.brow b{font-weight:600;color:var(--ink)}
+.brow.total{border-top:1px dashed #dfe4ec;padding-top:10px;margin-top:2px;color:var(--navy);font-family:'Poppins';font-weight:600;font-size:12.5px}
+.brow.total b{font-family:'Poppins';font-weight:700;color:var(--gold-d);font-size:14px}
+.disc{font-size:9.5px;line-height:1.5;color:#8a93a3;margin:10px 0 0}
+.emi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.emi-result{text-align:right}
+.emi-result small{display:block;font-size:9.5px;color:var(--muted)}
+.emi-result b{font-family:'Poppins';font-weight:700;font-size:20px;color:var(--navy)}
+.slider-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+.slider-row b{color:var(--navy);font-weight:600}
+.range{height:5px;border-radius:5px;background:#E6EAF1;position:relative;margin-top:9px}
+.range::before{content:"";position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:5px;background:linear-gradient(90deg,#D4AF37,#FFD700)}
+.range i{position:absolute;left:72%;top:50%;width:18px;height:18px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 2px 8px rgba(10,25,49,.28);transform:translate(-50%,-50%)}
+.detail-contact{position:absolute;z-index:25;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:11px 14px 22px;display:flex;gap:9px;box-shadow:0 -10px 26px rgba(10,25,49,.07)}
+.detail-contact .btn{height:48px;font-size:12.5px}
+.similar-row{display:flex;gap:10px;overflow-x:auto;margin:0 -2px;padding:2px;scrollbar-width:none}
+.similar-row::-webkit-scrollbar{display:none}
+.sim{flex:0 0 150px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer}
+.sim .ph{height:88px;background:linear-gradient(135deg,#153E75,#0A1931)}
+.sim .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sim .meta{padding:8px 9px 10px}
+.sim b{display:block;font-family:'Poppins';font-weight:600;font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+.sim strong{display:block;font-family:'Poppins';font-weight:700;font-size:11.5px;color:var(--gold-d);margin-top:4px}
+/* SEARCH */
+.search-head{background:#fff;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.search-head .statusbar{color:var(--ink)}
+.search-head h2{font-family:'Poppins';font-weight:700;font-size:21px;margin:8px 20px 3px;color:var(--navy);letter-spacing:-.3px}
+.search-head p{font-size:11.5px;color:var(--muted);margin:0 20px 13px}
+.search-row{display:flex;gap:8px;margin:0 18px}
+.search-row .searchbar{margin:0;flex:1;background:#F4F6FA;box-shadow:none;border:1px solid var(--line);height:47px}
+.search-row .filterbtn{width:47px;height:47px;border-radius:14px;background:var(--navy);color:#FFD700;display:grid;place-items:center;border:0;cursor:pointer;flex:0 0 auto;box-shadow:0 8px 18px rgba(10,25,49,.2);position:relative}
+.search-row .filterbtn svg{width:19px;height:19px}
+.search-row .filterbtn i{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:'Poppins';font-weight:700;font-size:9px;font-style:normal;display:grid;place-items:center;border:2px solid #fff}
+.quick-chips{display:flex;gap:7px;overflow-x:auto;padding:13px 18px 0;scrollbar-width:none}
+.quick-chips::-webkit-scrollbar{display:none}
+.qchip{flex:0 0 auto;font-family:'Poppins';font-weight:500;font-size:10.5px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#47546a;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.qchip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qchip svg{width:12px;height:12px}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px}
+.result-row b{font-family:'Poppins';font-weight:600;font-size:12.5px;color:var(--navy)}
+.result-row span{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.result-row span svg{width:12px;height:12px}
+/* SPLASH */
+.splash{background:radial-gradient(520px 420px at 50% 34%,#153E75 0%,#0A1931 62%,#071426 100%);display:none;place-items:center;color:#fff;overflow:hidden}
+.splash.active{display:grid}
+.splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 28px;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.splash-glow{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.22),transparent 66%);filter:blur(8px);top:150px;animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.splash img{width:300px;height:300px;object-fit:contain;position:relative;z-index:1;border-radius:34px}
+.splash .tagline{font-family:'Poppins';font-weight:500;font-size:12px;color:rgba(255,255,255,.66);letter-spacing:.3px;margin-top:8px}
+.splash .loader{width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:32px;overflow:hidden}
+.splash .loader i{display:block;height:100%;width:46%;border-radius:3px;background:linear-gradient(90deg,#D4AF37,#FFD700);animation:load 1.9s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+.splash .foot{position:absolute;bottom:36px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:rgba(255,255,255,.38);font-family:'Poppins';font-weight:500}
+.toast{position:absolute;z-index:40;left:50%;bottom:100px;transform:translate(-50%,14px);background:rgba(10,25,49,.94);color:#fff;font-size:11.5px;font-weight:500;padding:10px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;border:1px solid rgba(212,175,55,.3);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.home-indicator{position:absolute;z-index:35;bottom:7px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:5px;background:rgba(10,25,49,.28);pointer-events:none}
+.screen.dark-screen ~ .home-indicator{background:rgba(10,25,49,.28)}
+.footnote{text-align:center;color:rgba(255,255,255,.4);font-size:11px;margin-top:-30px;padding-bottom:24px;position:relative;z-index:2}
+@media (max-width:1000px){
+  .stage{grid-template-columns:1fr;justify-items:center;min-height:0;padding-top:0}
+  .intro{display:none}
+  .footnote{margin-top:-28px}
+}
+@media (max-width:430px){ .phone-shell{zoom:.86} .topbar{padding:14px 16px} .preview-pill{font-size:10px;padding:7px 10px} }
+@media (max-width:370px){ .phone-shell{zoom:.75} }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <div class="brand">
+    <img src="logo_mark.png" alt="Rohit Properties">
+    <div><strong>ROHIT PROPERTIES</strong><small>PMC &amp; PCMC</small></div>
+  </div>
+  <span class="preview-pill">Interactive UI Preview</span>
+</header>
+
+<main class="stage">
+  <aside class="intro">
+    <span class="eyebrow">Brand &amp; app direction · v1</span>
+    <h1>Property search that feels as <em>premium</em> as the address.</h1>
+    <p>A navy and gold identity built for Pune and Pimpri-Chinchwad. Clean cards, confident typography, and WhatsApp-first enquiries that take customers straight to Rohit.</p>
+    <ul class="feature-list">
+      <li><span class="tick">✓</span><span><strong>Dynamic home</strong> — search, banner carousel, smart categories and featured listings.</span></li>
+      <li><span class="tick">✓</span><span><strong>Conversion-first detail</strong> — swipe gallery, price break-up, EMI calculator and fixed Call / WhatsApp bar.</span></li>
+      <li><span class="tick">✓</span><span><strong>Trust by design</strong> — verification badges only for genuinely verified listings.</span></li>
+      <li><span class="tick">✓</span><span><strong>Built for India</strong> — ₹ Indian formatting, +91 OTP login and WhatsApp Click-to-Chat.</span></li>
+    </ul>
+    <div class="note"><strong>Preview note:</strong> this is an interactive HTML design preview with sample listings and stock photos. The Flutter + Firebase app is still being built. Screens shown here reflect the visual direction for the finished Android app.</div>
+  </aside>
+
+  <section class="phone-side">
+    <div class="screen-tabs" role="tablist" aria-label="Preview screens">
+      <button class="active" data-screen="home">Home</button>
+      <button data-screen="detail">Property detail</button>
+      <button data-screen="search">Search</button>
+      <button data-screen="splash">Splash</button>
+    </div>
+    <div class="phone-shell">
+      <div class="phone">
+        <div class="notch"><i></i></div>
+
+        <!-- ================= HOME ================= -->
+        <section class="screen active" id="screen-home">
+          <div class="home-hero">
+            <div class="statusbar"><span>9:41</span><span class="sig"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+            <div class="hero-top">
+              <div class="brand-mini">
+                <img src="logo_mark.png" alt="">
+                <div><strong>ROHIT <span>PROPERTIES</span></strong><small>PMC &amp; PCMC</small></div>
+              </div>
+              <div class="hero-actions">
+                <span class="loc-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>PCMC<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:11px"><path d="m6 9 6 6 6-6"/></svg></span>
+                <button class="bell" data-toast="Notification centre — 2 new updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i></i></button>
+              </div>
+            </div>
+            <div class="greet"><small>Premium Properties · PMC &amp; PCMC</small><h2>Tumche sapno cha ghar, <em>barobar daam</em> var.</h2></div>
+            <div class="searchbar" data-toast="Search opens the advanced filter screen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span>Search properties by location, area or project...</span>
+              <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </div>
+
+          <div class="home-body">
+            <div class="banner">
+              <span class="tag">● &nbsp;New on Rohit Properties</span>
+              <h3>Buy Your Dream Home</h3>
+              <p>Curated flats, bungalows, shops and plots across Pune &amp; PCMC.</p>
+              <span class="cta" data-screen-jump="search">Explore homes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:11px;height:11px"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+
+            <div class="cat-row">
+              <div class="cat" data-screen-jump="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg></span><b>Buy Property</b></div>
+              <div class="cat" data-screen-jump="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9 2 2-2 2 2 2-2 2-2-2-2 2"/></svg></span><b>Rent Property</b></div>
+              <div class="cat" data-screen-jump="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 21V5l8-2v18M12 9h8v12M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span><b>Residential Flats</b></div>
+              <div class="cat" data-screen-jump="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 9h16l1 4H3zM4 13v7h16v-7M8 9V6h8v3"/></svg></span><b>Commercial Shops</b></div>
+              <div class="cat" data-screen-jump="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span><b>Office Spaces</b></div>
+              <div class="cat" data-screen-jump="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><path d="m9 10 3 3 3-3"/></svg></span><b>Plots &amp; Land</b></div>
+              <div class="cat" data-toast="Redevelopment proposal form"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></span><b>Redevelopment</b></div>
+              <div class="cat" data-toast="Joint Venture proposal form"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m11 17-2 2a3 3 0 0 1-4-4l3-3M13 7l2-2a3 3 0 0 1 4 4l-3 3M9 15l6-6"/></svg></span><b>Joint Venture</b></div>
+            </div>
+
+            <div class="sec-head"><div><h4>Featured Properties</h4><span>Handpicked homes, verified details</span></div><a data-screen-jump="search">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:11px;height:11px"><path d="m9 6 6 6-6 6"/></svg></a></div>
+            <div class="rail">
+              <article class="mini-card">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="3 BHK apartment in Wakad" loading="lazy" onerror="this.style.display='none'"><button class="fav" data-fav aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+                <div class="meta"><b>3 BHK Premium Apartment</b><div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/></svg>Wakad, PCMC</div><div class="price">₹1,25,00,000</div></div>
+              </article>
+              <article class="mini-card">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80" alt="4 BHK villa in Baner" loading="lazy" onerror="this.style.display='none'"><button class="fav" data-fav aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+                <div class="meta"><b>4 BHK Villa with Garden</b><div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/></svg>Baner, PMC</div><div class="price">₹2,85,00,000</div></div>
+              </article>
+              <article class="mini-card">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" alt="Office space in Hinjewadi" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="meta"><b>Premium Office Space</b><div class="loc">Hinjewadi Phase 1</div><div class="price">₹1,10,00,000</div></div>
+              </article>
+            </div>
+
+            <div class="sec-head"><div><h4>Recently Added</h4><span>New listings across PMC &amp; PCMC</span></div><a data-screen-jump="search">See all</a></div>
+
+            <article class="pcard">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="3 BHK Premium Apartment in Wakad" loading="lazy" onerror="this.style.display='none'">
+                <div class="shade"></div>
+                <div class="top"><span class="badge gold">★ Featured</span><button class="heart" data-fav aria-label="Save property"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+                <span class="count">1 / 8</span>
+              </div>
+              <div class="body">
+                <div class="row1"><h5>3 BHK Premium Apartment</h5><div class="price">₹1,25,00,000<small>Buy · Negotiable</small></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/></svg>Wakad, PCMC, Pune</div>
+                <div class="chips"><span class="chip">3 BHK</span><span class="chip">1,250 sq.ft.</span><span class="chip">Ready Possession</span><span class="chip v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 12 2 2 4-5"/><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></svg>Agent Verified</span></div>
+                <div class="actions">
+                  <button class="btn navy" data-screen-jump="detail">View Details</button>
+                  <button class="btn wa" data-toast="WhatsApp enquiry — opens after OTP verification"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WhatsApp</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="pcard">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="2 BHK furnished flat in Baner" loading="lazy" onerror="this.style.display='none'">
+                <div class="shade"></div>
+                <div class="top"><span class="badge">For Rent</span><button class="heart" data-fav aria-label="Save property"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+                <span class="count">1 / 6</span>
+              </div>
+              <div class="body">
+                <div class="row1"><h5>2 BHK Furnished Flat</h5><div class="price">₹32,000<small>/ month</small></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/></svg>Baner, PMC, Pune</div>
+                <div class="chips"><span class="chip">2 BHK</span><span class="chip">980 sq.ft.</span><span class="chip">Furnished</span><span class="chip v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 12 2 2 4-5"/><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></svg>Agent Verified</span></div>
+                <div class="actions">
+                  <button class="btn navy" data-screen-jump="detail">View Details</button>
+                  <button class="btn wa" data-toast="WhatsApp enquiry — opens after OTP verification"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WhatsApp</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <nav class="bottom-nav">
+            <button class="nav-item on" data-screen-jump="home"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg></span>Home</button>
+            <button class="nav-item" data-screen-jump="search"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Search</button>
+            <button class="nav-item mid" data-toast="List Property — OTP login nantar free listing form"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span>List Property</button>
+            <button class="nav-item" data-toast="Redevelopment — free society proposal form"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></span>Redevelopment</button>
+            <button class="nav-item" data-toast="Profile — saved homes, listings &amp; enquiries"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profile</button>
+          </nav>
+        </section>
+
+        <!-- ================= DETAIL ================= -->
+        <section class="screen" id="screen-detail">
+          <div class="detail-hero">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="3 BHK Premium Apartment" onerror="this.style.display='none'">
+            <div class="shade"></div>
+            <div class="statusbar"><span>9:41</span><span class="sig"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+            <div class="nav-row">
+              <button class="glass" data-screen-jump="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div style="display:flex;gap:8px"><button class="glass" data-toast="Share property via WhatsApp / share sheet" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="glass" data-fav aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+            </div>
+            <div class="bottom-chips"><span class="badge gold">★ Featured</span><span class="badge verified">✓ Agent Verified</span><span class="badge">1 / 8 photos</span></div>
+          </div>
+          <div class="detail-sheet">
+            <div class="d-title-row">
+              <h2>3 BHK Premium Apartment</h2>
+              <div class="d-price">₹1.25 Cr<small>₹1,25,00,000</small></div>
+            </div>
+            <div class="d-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Wakad, PCMC, Pune · Property ID RP8F2A1C</div>
+            <div class="d-badges"><span class="chip v">MahaRERA Registered · P52100054321</span><span class="chip">Ready Possession</span></div>
+
+            <div class="card">
+              <h6>Property overview</h6>
+              <div class="facts">
+                <div class="fact"><small>Configuration</small><b>3 BHK</b></div>
+                <div class="fact"><small>Carpet Area</small><b>1,250 sq.ft.</b></div>
+                <div class="fact"><small>Built-up</small><b>1,480 sq.ft.</b></div>
+                <div class="fact"><small>Floor</small><b>7 of 12</b></div>
+                <div class="fact"><small>Facing</small><b>East</b></div>
+                <div class="fact"><small>Furnishing</small><b>Semi Furnished</b></div>
+                <div class="fact"><small>Parking</small><b>Covered</b></div>
+                <div class="fact"><small>Possession</small><b>Ready</b></div>
+                <div class="fact"><small>Property Type</small><b>Flat</b></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h6>About this property</h6>
+              <p class="about clamp" id="aboutText">A well-planned 3 BHK residence in the heart of Wakad with excellent ventilation, a spacious living room and a wide balcony overlooking the society garden. Close to Hinjewadi IT Park, schools, hospitals and daily-need stores. The society offers a gym, children’s play area, clubhouse and 24×7 security.</p>
+              <span class="link" id="aboutMore">Read more</span>
+            </div>
+
+            <div class="card">
+              <h6>Estimated price break-up</h6>
+              <div class="breakup">
+                <div class="brow"><span>Agreement Value</span><b>₹1,25,00,000</b></div>
+                <div class="brow"><span>Estimated Stamp Duty (6%)</span><b>₹7,50,000</b></div>
+                <div class="brow"><span>Estimated Registration (1%)</span><b>₹1,25,000</b></div>
+                <div class="brow"><span>GST</span><b>Not applicable</b></div>
+                <div class="brow total"><span>Estimated Total</span><b>₹1,33,75,000</b></div>
+              </div>
+              <p class="disc">Indicative estimate only. Actual charges depend on government rates and must be confirmed with the relevant authorities or a qualified professional.</p>
+            </div>
+
+            <div class="card">
+              <div class="emi-top"><h6 style="margin:0">EMI Calculator</h6><div class="emi-result"><small>Estimated monthly EMI</small><b id="emiValue">₹84,884</b></div></div>
+              <div class="slider-row" style="margin-top:12px"><span>Loan Amount</span><b id="loanLabel">₹1,00,00,000</b></div>
+              <div class="range"><i></i></div>
+              <div class="slider-row"><span>Interest Rate</span><b>8.5% p.a.</b></div>
+              <div class="range" style="--w:40%"><i style="left:40%"></i></div>
+              <div class="slider-row"><span>Loan Tenure</span><b>20 years</b></div>
+              <div class="range" style="--w:63%"><i style="left:63%"></i></div>
+              <p class="disc">Estimate only, based on the reducing-balance EMI formula. Final rate and tenure depend on the lender.</p>
+            </div>
+
+            <div class="card">
+              <h6>Similar properties</h6>
+              <div class="similar-row">
+                <div class="sim" data-toast="Opens similar property"><div class="ph"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="meta"><b>2 BHK Smart Home</b><span>Punawale, PCMC</span><strong>₹78,00,000</strong></div></div>
+                <div class="sim" data-toast="Opens similar property"><div class="ph"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="meta"><b>3 BHK Garden Flat</b><span>Ravet, PCMC</span><strong>₹96,00,000</strong></div></div>
+                <div class="sim" data-toast="Opens similar property"><div class="ph"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="meta"><b>2 BHK River View</b><span>Baner, PMC</span><strong>₹1.05 Cr</strong></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="detail-contact">
+            <button class="btn gold" data-toast="CALL ROHIT · dialer opens (OTP verified)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>CALL ROHIT</button>
+            <button class="btn wa-solid" data-toast="WhatsApp enquiry — OTP verify karun message prefill hoil"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WHATSAPP ENQUIRY</button>
+          </div>
+        </section>
+
+        <!-- ================= SEARCH ================= -->
+        <section class="screen" id="screen-search">
+          <div class="search-head">
+            <div class="statusbar"><span>9:41</span><span class="sig"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+            <h2>Find your next address</h2>
+            <p>Search by locality, project, property name or category.</p>
+            <div class="search-row">
+              <div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span style="color:#172033;font-weight:500">3 BHK in Wakad</span></div>
+              <button class="filterbtn" data-toast="Advanced filters: budget, BHK, area, furnishing, parking, possession"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="18" r="2" fill="currentColor"/></svg><i>3</i></button>
+            </div>
+            <div class="quick-chips">
+              <span class="qchip on">Buy</span><span class="qchip">Rent</span><span class="qchip">Flat</span><span class="qchip">Shop</span><span class="qchip">Office</span><span class="qchip">Plot</span><span class="qchip">Wakad</span><span class="qchip">Verified only</span>
+            </div>
+          </div>
+          <div style="padding-bottom:100px">
+            <div class="result-row"><b>4 matching properties</b><span>Newest First <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span></div>
+            <article class="pcard" style="margin-top:12px">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="3 BHK Premium Apartment" loading="lazy" onerror="this.style.display='none'">
+                <div class="shade"></div>
+                <div class="top"><span class="badge gold">★ Featured</span><button class="heart" data-fav aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+                <span class="count">1 / 8</span>
+              </div>
+              <div class="body">
+                <div class="row1"><h5>3 BHK Premium Apartment</h5><div class="price">₹1,25,00,000<small>Buy · Negotiable</small></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/></svg>Wakad, PCMC, Pune</div>
+                <div class="chips"><span class="chip">3 BHK</span><span class="chip">1,250 sq.ft.</span><span class="chip">Semi Furnished</span><span class="chip v">✓ Agent Verified</span></div>
+                <div class="actions"><button class="btn navy" data-screen-jump="detail">View Details</button><button class="btn wa" data-toast="WhatsApp enquiry opens after OTP">WhatsApp</button></div>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="3 BHK in Punawale" loading="lazy" onerror="this.style.display='none'">
+                <div class="shade"></div>
+                <div class="top"><span class="badge">Owner Submitted</span><button class="heart" data-fav aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+              </div>
+              <div class="body">
+                <div class="row1"><h5>3 BHK Spacious Flat</h5><div class="price">₹92,00,000</div></div>
+                <div class="loc">Punawale, PCMC, Pune</div>
+                <div class="chips"><span class="chip">3 BHK</span><span class="chip">1,180 sq.ft.</span><span class="chip">Under Construction</span></div>
+                <div class="actions"><button class="btn navy" data-screen-jump="detail">View Details</button><button class="btn wa" data-toast="WhatsApp enquiry opens after OTP">WhatsApp</button></div>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="3 BHK in Baner" loading="lazy" onerror="this.style.display='none'">
+                <div class="shade"></div>
+                <div class="top"><span class="badge gold">★ Featured</span><button class="heart" data-fav aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+              </div>
+              <div class="body">
+                <div class="row1"><h5>3 BHK Designer Residence</h5><div class="price">₹1,45,00,000</div></div>
+                <div class="loc">Baner, PMC, Pune</div>
+                <div class="chips"><span class="chip">3 BHK</span><span class="chip">1,390 sq.ft.</span><span class="chip v">✓ Documents Reviewed</span></div>
+                <div class="actions"><button class="btn navy" data-screen-jump="detail">View Details</button><button class="btn wa" data-toast="WhatsApp enquiry opens after OTP">WhatsApp</button></div>
+              </div>
+            </article>
+          </div>
+          <nav class="bottom-nav">
+            <button class="nav-item" data-screen-jump="home"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg></span>Home</button>
+            <button class="nav-item on" data-screen-jump="search"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Search</button>
+            <button class="nav-item mid" data-toast="List Property — OTP login nantar free listing form"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span>List Property</button>
+            <button class="nav-item" data-toast="Redevelopment — free society proposal form"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></span>Redevelopment</button>
+            <button class="nav-item" data-toast="Profile — saved homes, listings &amp; enquiries"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profile</button>
+          </nav>
+        </section>
+
+        <!-- ================= SPLASH ================= -->
+        <section class="screen dark-screen splash" id="screen-splash">
+          <div class="splash-glow"></div>
+          <div class="splash-inner">
+            <img src="splash_logo.png" alt="Rohit Properties — PMC &amp; PCMC">
+            <div class="tagline">Premium Properties | PMC &amp; PCMC</div>
+            <div class="loader"><i></i></div>
+          </div>
+          <div class="foot">Pune · Pimpri-Chinchwad · Maharashtra</div>
+        </section>
+
+        <div class="toast" id="toast"></div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="footnote">Sample data &amp; stock photography are for this preview only · Rohit Properties · PMC &amp; PCMC</div>
+
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('.screen-tabs button')];
+  const screens=[...document.querySelectorAll('.screen')];
+  const toast=document.getElementById('toast');
+  let toastTimer=null, splashTimer=null;
+  function show(name){
+    screens.forEach(s=>s.classList.toggle('active',s.id==='screen-'+name));
+    tabs.forEach(t=>t.classList.toggle('active',t.dataset.screen===name));
+    const active=document.getElementById('screen-'+name); if(active) active.scrollTop=0;
+    clearTimeout(splashTimer);
+    if(name==='splash'){ splashTimer=setTimeout(()=>show('home'),2900); }
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.screen)));
+  function say(msg){
+    toast.textContent=msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),2300);
+  }
+  document.addEventListener('click',e=>{
+    const nav=e.target.closest('[data-screen-jump]');
+    if(nav){ e.preventDefault(); show(nav.dataset.screenJump); return; }
+    const fav=e.target.closest('[data-fav]');
+    if(fav){ e.preventDefault(); e.stopPropagation(); fav.classList.toggle('liked'); say(fav.classList.contains('liked')?'Saved to favourites — login var cloud sync hoil':'Removed from favourites'); return; }
+    const t=e.target.closest('[data-toast]');
+    if(t){ e.preventDefault(); say(t.dataset.toast); }
+  });
+  const more=document.getElementById('aboutMore'), about=document.getElementById('aboutText');
+  if(more&&about){ more.addEventListener('click',()=>{ const open=about.classList.toggle('clamp'); more.textContent=open?'Read more':'Read less'; }); }
+})();
+</script>
+</body>
+</html>
