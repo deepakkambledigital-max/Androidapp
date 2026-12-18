@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/brand_logo.dart';
@@ -212,15 +213,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           const Text('PREMIUM PROPERTIES · PMC & PCMC', style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 9.5, letterSpacing: 1.6, color: Color(0xFFE7C766))),
                           const SizedBox(height: 7),
-                          RichText(
-                            text: const TextSpan(
-                              style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 22, height: 1.28, color: Colors.white, letterSpacing: -0.2),
-                              children: [
-                                TextSpan(text: 'Tumche sapno cha ghar, '),
-                                TextSpan(text: 'barobar daam', style: TextStyle(color: AppColors.goldBright)),
-                                TextSpan(text: ' var.'),
-                              ],
-                            ),
+                          AppButton(
+                            label: 'Call ${AppConstants.contactPhoneNational}',
+                            icon: Icons.call_rounded,
+                            variant: AppButtonVariant.gold,
+                            expanded: false,
+                            height: 40,
+                            fontSize: 12,
+                            onPressed: () async {
+                              final tel = Uri(scheme: 'tel', path: AppConstants.contactPhoneNational);
+                              if (!await launchUrl(tel, mode: LaunchMode.externalApplication) && context.mounted) {
+                                showAppSnack('Dialer khul gela nahi.', isError: true);
+                              }
+                            },
+                          ),
+                          const SizedBox(height: 7),
+                          const Text(
+                            'तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता',
+                            style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 22, height: 1.28, color: Colors.white, letterSpacing: -0.2),
                           ),
                         ],
                       ),
@@ -279,7 +289,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             SliverToBoxAdapter(
               child: bannersAsync.when(
                 data: (items) => BannerCarousel(banners: items.isEmpty ? BannerItem.defaults : items, onTap: _handleBanner),
-                loading: () => const Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: SkeletonBox(height: 168, radius: 24)),
+                loading: () => const Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: SkeletonBox(height: 180, radius: 24)),
                 error: (_, __) => BannerCarousel(banners: BannerItem.defaults, onTap: _handleBanner),
               ),
             ),

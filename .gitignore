@@ -55,3 +55,6 @@ app.*.map.json
 
 # Superwall local keys
 .env
+
+# Node tooling for preview checks
+node_modules/

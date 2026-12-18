@@ -61,7 +61,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
     return Column(
       children: [
         SizedBox(
-          height: 168,
+          height: 180,
           child: PageView.builder(
             controller: _controller,
             itemCount: banners.length,
@@ -170,11 +170,20 @@ class _BannerCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 9),
-                      Text(
-                        banner.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 20, height: 1.2, color: Colors.white, letterSpacing: -0.2),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.home_rounded, color: Colors.white, size: 20),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              banner.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 20, height: 1.2, color: Colors.white, letterSpacing: -0.2),
+                            ),
+                          ),
+                        ],
                       ),
                       if (banner.subtitle.trim().isNotEmpty) ...[
                         const SizedBox(height: 5),

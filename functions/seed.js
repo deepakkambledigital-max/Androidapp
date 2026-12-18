@@ -218,7 +218,7 @@ async function main() {
 
   batch.set(db.collection('banners').doc('seed_buy_home'), {
     bannerId: 'seed_buy_home',
-    title: 'Buy Your Dream Home in PMC & PCMC',
+    title: 'Buy Your Home/Plot in PMC & PCMC',
     subtitle: 'Explore verified flats, bungalows and plots across Pune and Pimpri-Chinchwad.',
     imageUrl: img.hero,
     actionType: 'search',

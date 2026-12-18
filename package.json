@@ -1,0 +1,11 @@
+{
+  "name": "rohit-properties-preview-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:bottom-nav": "node tool/check_bottom_nav.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

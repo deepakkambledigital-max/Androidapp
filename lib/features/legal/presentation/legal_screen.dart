@@ -59,7 +59,7 @@ class LegalScreen extends StatelessWidget {
             const SizedBox(height: 24),
             const Center(
               child: Text(
-                'Rohit Properties · Premium Properties | PMC & PCMC',
+                'Rohit Properties · तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता',
                 style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
               ),
             ),

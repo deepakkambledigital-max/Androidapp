@@ -75,7 +75,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                       scale: scale,
                       child: BrandLockup(
                         markWidth: context.sp(205),
-                        slogan: 'Premium Properties | PMC & PCMC',
+                        slogan: 'तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता',
                       ),
                     ),
                   ),

@@ -410,7 +410,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         const SizedBox(height: 6),
                         Text('Rohit Properties · v1.0.0', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.navy)),
                         const SizedBox(height: 2),
-                        Text('Premium Properties | PMC & PCMC', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11.5)),
+                        Text('तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11.5)),
                       ],
                     ),
                   ),

@@ -3,13 +3,14 @@ class AppConstants {
   AppConstants._();
 
   static const String appName = 'Rohit Properties';
-  static const String tagline = 'Premium Properties | PMC & PCMC';
+  static const String tagline = 'तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता';
   static const String ownerName = 'Rohit';
 
   /// Business contact numbers. These are contact details, not credentials.
   static const String ownerPhoneNational = '8390439957';
   static const String ownerPhoneE164 = '+918390439957';
   static const String ownerWhatsAppNumber = '918390439957';
+  static const String contactPhoneNational = '7385762163';
 
   /// FCM topics used by Cloud Functions and the app.
   static const String topicNewProperties = 'new_properties';

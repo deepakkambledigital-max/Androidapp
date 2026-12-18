@@ -1,0 +1,9 @@
+{
+  "entrypoint": "preview-worker.mjs",
+  "compatibilityDate": "2026-12-18",
+  "modules": [
+    { "name": "preview-worker.mjs", "type": "esm", "path": "preview-worker.mjs" }
+  ],
+  "assetsDirectory": "preview",
+  "spa": false
+}

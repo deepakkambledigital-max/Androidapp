@@ -45,7 +45,7 @@ class LoginScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    BrandLockup(markWidth: context.sp(170), slogan: 'Premium Properties | PMC & PCMC'),
+                    BrandLockup(markWidth: context.sp(170), slogan: 'तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता'),
                     const SizedBox(height: 24),
                     OtpFlow(
                       embedded: true,

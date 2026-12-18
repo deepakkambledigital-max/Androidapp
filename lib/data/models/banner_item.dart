@@ -99,7 +99,7 @@ class BannerItem {
   static List<BannerItem> get defaults => const [
         BannerItem(
           id: 'default_buy',
-          title: 'Buy Your Dream Home',
+          title: 'Buy Your Home/Plot',
           subtitle: 'Verified options across PMC & PCMC, with clear guidance at every step.',
           actionType: BannerAction.search,
           actionTarget: 'buy',

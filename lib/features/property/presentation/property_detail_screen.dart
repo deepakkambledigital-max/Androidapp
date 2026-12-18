@@ -433,7 +433,7 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                   const SizedBox(height: 8),
                   Center(
                     child: Text(
-                      'Rohit Properties · Premium Properties | PMC & PCMC',
+                      'Rohit Properties · तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11),
                     ),
                   ),

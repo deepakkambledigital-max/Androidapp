@@ -1,7 +1,7 @@
 name: rohit_property
-description: "Rohit Properties - Premium Properties | PMC & PCMC"
+description: "Rohit Properties - तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.14.3

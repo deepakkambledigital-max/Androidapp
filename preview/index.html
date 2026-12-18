@@ -56,7 +56,7 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:
 .phone{position:relative;width:390px;height:812px;border-radius:44px;overflow:hidden;background:var(--bg);isolation:isolate}
 .notch{position:absolute;z-index:30;top:11px;left:50%;transform:translateX(-50%);width:112px;height:29px;border-radius:20px;background:#05080e;display:flex;align-items:center;justify-content:flex-end;padding-right:11px}
 .notch i{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a3a59,#080c14 70%);box-shadow:0 0 0 1.5px #121a28}
-.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);display:none;scrollbar-width:none}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);display:none;scrollbar-width:none;padding-bottom:0}
 .screen::-webkit-scrollbar{display:none}
 .screen.active{display:block;animation:fade .28s ease}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -88,18 +88,20 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:
 .greet small{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#E7C766;font-family:'Poppins';font-weight:600}
 .greet h2{font-family:'Poppins';font-weight:600;font-size:22px;line-height:1.28;color:#fff;margin:7px 0 0;max-width:290px;letter-spacing:-.2px}
 .greet h2 em{font-style:normal;color:#FFD700}
+.greet .hero-call{display:inline-flex;margin:8px 0 2px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-family:'Poppins';font-weight:600;font-size:11px;text-decoration:none}
 .searchbar{margin:17px 18px 0;background:#fff;border-radius:15px;height:50px;display:flex;align-items:center;gap:9px;padding:0 8px 0 14px;box-shadow:0 10px 24px rgba(2,8,22,.24);position:relative;z-index:2}
 .searchbar svg{width:18px;height:18px;color:var(--navy);flex:0 0 auto}
 .searchbar span{flex:1;font-size:12.5px;color:#98a1b1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .searchbar .go{width:36px;height:36px;border-radius:11px;background:var(--navy);display:grid;place-items:center;color:#FFD700;flex:0 0 auto}
 .searchbar .go svg{width:15px;height:15px;color:#FFD700}
-.home-body{padding:18px 0 100px}
-.banner{margin:0 18px;height:158px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0A1931 0%,#153E75 62%,#1d4f91 100%);color:#fff;padding:22px 20px;box-shadow:0 18px 34px rgba(10,25,49,.22)}
+.home-body{padding:18px 0 0}
+.banner{margin:0 18px;height:180px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0A1931 0%,#153E75 62%,#1d4f91 100%);color:#fff;padding:22px 20px;box-shadow:0 18px 34px rgba(10,25,49,.22)}
 .banner::before{content:"";position:absolute;right:-24px;bottom:-44px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(212,175,55,.35);box-shadow:0 0 0 24px rgba(212,175,55,.07),0 0 0 52px rgba(212,175,55,.045)}
 .banner::after{content:"";position:absolute;right:24px;bottom:-6px;width:100px;height:150px;background:repeating-linear-gradient(90deg,rgba(255,215,0,.22) 0 12px,transparent 12px 22px),repeating-linear-gradient(0deg,rgba(255,215,0,.22) 0 12px,transparent 12px 26px);clip-path:polygon(15% 22%,50% 0,100% 20%,100% 100%,0 100%,0 22%);opacity:.8}
 .banner .tag{display:inline-flex;align-items:center;gap:6px;font-family:'Poppins';font-weight:600;font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:#FFE27A;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.32);padding:5px 9px;border-radius:999px}
 .banner h3{font-family:'Poppins';font-weight:600;font-size:21px;line-height:1.22;margin:11px 0 6px;max-width:215px;letter-spacing:-.2px}
 .banner p{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.7);margin:0 0 12px;max-width:210px;position:relative;z-index:1}
+.banner .banner-round{position:absolute;right:18px;bottom:18px;width:78px;height:78px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4);z-index:1;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .banner .cta{display:inline-flex;align-items:center;gap:6px;font-family:'Poppins';font-weight:600;font-size:11px;color:var(--navy);background:linear-gradient(135deg,#FFE27A,#FFD700 45%,#D4AF37);padding:8px 12px;border-radius:999px;position:relative;z-index:2}
 .dots{display:flex;justify-content:center;gap:5px;margin-top:11px}
 .dots i{width:5px;height:5px;border-radius:50%;background:#cfd6e2}
@@ -159,7 +161,7 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:
 .btn.gold{background:linear-gradient(135deg,#FFE27A,#FFD700 45%,#D4AF37);color:var(--navy);box-shadow:0 8px 18px rgba(212,175,55,.28)}
 .btn.wa-solid{background:var(--wa);color:#fff}
 .btn:active{transform:scale(.98)}
-.bottom-nav{position:absolute;z-index:20;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 10px 19px;display:flex;justify-content:space-around;align-items:flex-end}
+.bottom-nav{position:sticky;z-index:20;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 10px 19px;display:flex;justify-content:space-around;align-items:flex-end}
 .nav-item{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8b94a5;font-family:'Poppins';font-weight:500;font-size:9px;cursor:pointer;padding:0}
 .nav-item svg{width:21px;height:21px}
 .nav-item.on{color:var(--navy);font-weight:600}
@@ -315,7 +317,7 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:
                 <button class="bell" data-toast="Notification centre — 2 new updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i></i></button>
               </div>
             </div>
-            <div class="greet"><small>Premium Properties · PMC &amp; PCMC</small><h2>Tumche sapno cha ghar, <em>barobar daam</em> var.</h2></div>
+            <div class="greet"><small>Premium Properties · PMC &amp; PCMC</small><a class="hero-call" href="tel:7385762163">📞 Call 7385762163</a><h2>तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता</h2></div>
             <div class="searchbar" data-toast="Search opens the advanced filter screen">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
               <span>Search properties by location, area or project...</span>
@@ -326,9 +328,10 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:
           <div class="home-body">
             <div class="banner">
               <span class="tag">● &nbsp;New on Rohit Properties</span>
-              <h3>Buy Your Dream Home</h3>
+              <h3>Buy Your Home/Plot</h3>
               <p>Curated flats, bungalows, shops and plots across Pune &amp; PCMC.</p>
               <span class="cta" data-screen-jump="search">Explore homes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:11px;height:11px"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+              <img class="banner-round" src="https://images.pexels.com/photos/20094613/pexels-photo-20094613.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Residential building">
             </div>
             <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -499,7 +502,7 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:
               <span class="qchip on">Buy</span><span class="qchip">Rent</span><span class="qchip">Flat</span><span class="qchip">Shop</span><span class="qchip">Office</span><span class="qchip">Plot</span><span class="qchip">Wakad</span><span class="qchip">Verified only</span>
             </div>
           </div>
-          <div style="padding-bottom:100px">
+          <div>
             <div class="result-row"><b>4 matching properties</b><span>Newest First <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span></div>
             <article class="pcard" style="margin-top:12px">
               <div class="photo">
@@ -556,7 +559,7 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:
           <div class="splash-glow"></div>
           <div class="splash-inner">
             <img src="splash_logo.png" alt="Rohit Properties — PMC &amp; PCMC">
-            <div class="tagline">Premium Properties | PMC &amp; PCMC</div>
+            <div class="tagline">तुमच्या स्वप्नांना मिळवा हक्काचा पत्ता</div>
             <div class="loader"><i></i></div>
           </div>
           <div class="foot">Pune · Pimpri-Chinchwad · Maharashtra</div>
