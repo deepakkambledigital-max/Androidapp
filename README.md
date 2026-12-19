@@ -175,19 +175,6 @@ flutter build apk --release              # build/app/outputs/flutter-apk/app-rel
 
 ---
 
-## Smoke test (Firebase emulator)
-
-The app can run against the local Firebase Emulator Suite for end-to-end checks:
-
-```bash
-firebase emulators:start
-flutter test integration_test/smoke_test.dart --dart-define=USE_FIREBASE_EMULATOR=true
-```
-
-The smoke test signs in with the Auth emulator (auto-verify) and writes a property
-enquiry to Firestore, then asserts the lead document exists. On an Android
-emulator the loopback host is `10.0.2.2`; on desktop/iOS it is `localhost`.
-
 ## Run locally with Android Studio
 
 1. Install Flutter 3.50+ (stable) and Android Studio with the Android SDK (Platform 36, Build-Tools 36, JDK 21). Android Gradle Plugin 9.3.1 release lint needs JDK 21; the app code still compiles to Java 17 bytecode.

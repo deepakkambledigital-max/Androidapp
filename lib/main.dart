@@ -1,13 +1,8 @@
-import 'dart:io';
 import 'dart:ui';
 
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -27,32 +22,16 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final prefs = await SharedPreferences.getInstance();
 
-  // Set USE_FIREBASE_EMULATOR=true (via --dart-define) to run the app against
-  // the local Firebase Emulator Suite instead of a deployed project. This lets
-  // OTP sign-in, Firestore and Storage be exercised end to end on a dev machine.
-  const useFirebaseEmulator = bool.fromEnvironment('USE_FIREBASE_EMULATOR', defaultValue: false);
-
   try {
     // Reads android/app/google-services.json through the native Firebase SDK.
     await Firebase.initializeApp();
 
-    if (useFirebaseEmulator) {
-      // Emulator host: 10.0.2.2 is the host loopback as seen from an Android
-      // emulator; desktop and iOS simulators use localhost directly.
-      final host = Platform.isAndroid ? '10.0.2.2' : 'localhost';
-      await FirebaseAuth.instance.useAuthEmulator(host, 9099);
-      FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
-      FirebaseStorage.instance.useStorageEmulator(host, 9199);
-      FirebaseFunctions.instanceFor(region: 'asia-south1').useFunctionsEmulator(host, 5001);
-      debugPrint('Firebase Emulator Suite enabled on $host');
-    } else {
-      try {
-        await FirebaseAppCheck.instance.activate(
-          providerAndroid: kDebugMode ? const AndroidDebugProvider() : const AndroidPlayIntegrityProvider(),
-        );
-      } catch (error) {
-        debugPrint('App Check activation failed: $error');
-      }
+    try {
+      await FirebaseAppCheck.instance.activate(
+        providerAndroid: kDebugMode ? const AndroidDebugProvider() : const AndroidPlayIntegrityProvider(),
+      );
+    } catch (error) {
+      debugPrint('App Check activation failed: $error');
     }
 
     FlutterError.onError = (details) {
